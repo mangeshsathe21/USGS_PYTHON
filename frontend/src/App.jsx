@@ -13,9 +13,9 @@ function App() {
 
   return (
     <>
-
-      <h1>{message}</h1>
-
+    <div>
+      <h2>{message}</h2>
+    </div>
     </>
   )
 

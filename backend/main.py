@@ -13,4 +13,4 @@ app.add_middleware(
 
 @app.get("/home")
 def home():
-    return {"message": "FastAPI is enabled!"}
+    return {"message": "FastAPI is enabled! Local Integration Successful"}
