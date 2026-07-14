@@ -17,6 +17,13 @@ usgs_data_read_router = APIRouter()
 async def usgs_health_check():
     try:
         response = await httpx.AsyncClient().head(os.getenv("USGS_API_URL"))
+        
+        if response.status_code == 200:
+            return USGSAPIResponseSchema(
+                http_status_code=status.HTTP_200_OK,
+                message = "USGS Service is Up and Running",
+                data = response.status_code
+            )
     except httpx.RequestError as e:
        raise Exc_USGSServiceDownError(
            details_exceptions = str(e)
